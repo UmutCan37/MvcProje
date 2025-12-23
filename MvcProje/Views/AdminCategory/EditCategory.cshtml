@@ -1,0 +1,60 @@
+﻿@model EntityLayer.Concrete.Category
+
+@{
+    ViewBag.Title = "Kategori Güncelle";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">
+                        <i class="fa fa-edit"></i> Kategori Güncelle
+                    </h4>
+                </div>
+
+                <div class="card-body">
+                    @using (Html.BeginForm("EditCategory", "AdminCategory", FormMethod.Post))
+                    {
+                        @Html.HiddenFor(x => x.CategoryID)
+
+                        <div class="mb-3">
+                            @Html.LabelFor(x => x.CategoryName, "Kategori Adı", new { @class = "form-label fw-bold" })
+                            @Html.TextBoxFor(x => x.CategoryName, new
+                            {
+                                @class = "form-control",
+                                placeholder = "Kategori adını giriniz"
+                            })
+                            @Html.ValidationMessageFor(x => x.CategoryName, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(x => x.CategoryDescription, "Kategori Açıklaması", new { @class = "form-label fw-bold" })
+                            @Html.TextAreaFor(x => x.CategoryDescription, new
+                            {
+                                @class = "form-control",
+                                rows = "4",
+                                placeholder = "Kategori açıklamasını giriniz"
+                            })
+                            @Html.ValidationMessageFor(x => x.CategoryDescription, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="/AdminCategory/Index" class="btn btn-secondary">
+                                <i class="fa fa-arrow-left"></i> Vazgeç
+                            </a>
+
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fa fa-save"></i> Güncelle
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

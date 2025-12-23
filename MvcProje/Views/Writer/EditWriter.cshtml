@@ -1,0 +1,82 @@
+﻿﻿@model EntityLayer.Concrete.Writer
+
+@{
+    ViewBag.Title = "EditWriter";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+<div class="container-fluid">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 col-md-10">
+
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-dark">
+                    <h4 class="mb-0">
+                        <i class="fas fa-user-edit"></i> Yazar Güncelle
+                    </h4>
+                </div>
+
+                <div class="card-body">
+                    @using (Html.BeginForm("EditWriter", "Writer", FormMethod.Post))
+                    {
+                        @Html.HiddenFor(x => x.WriterID)
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                @Html.LabelFor(x => x.WriterName, "Yazar Adı", new { @class = "form-label fw-bold" })
+                                @Html.TextBoxFor(x => x.WriterName, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.WriterName, "", new { @class = "text-danger" })
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                @Html.LabelFor(x => x.WriterSurName, "Yazar Soyadı", new { @class = "form-label fw-bold" })
+                                @Html.TextBoxFor(x => x.WriterSurName, new { @class = "form-control" })
+                                @Html.ValidationMessageFor(x => x.WriterSurName, "", new { @class = "text-danger" })
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(x => x.WriterMail, "E-posta", new { @class = "form-label fw-bold" })
+                            @Html.TextBoxFor(x => x.WriterMail, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => x.WriterMail, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(x => x.WriterPassword, "Şifre", new { @class = "form-label fw-bold" })
+                            @Html.PasswordFor(x => x.WriterPassword, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => x.WriterPassword, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(x => x.WriterImage, "Profil Görseli (URL)", new { @class = "form-label fw-bold" })
+                            @Html.TextBoxFor(x => x.WriterImage, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(x => x.WriterImage, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(x => x.WriterAbout, "Hakkında", new { @class = "form-label fw-bold" })
+                            @Html.TextAreaFor(x => x.WriterAbout, new { @class = "form-control", rows = "4" })
+                            @Html.ValidationMessageFor(x => x.WriterAbout, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="mb-3">
+                            @Html.LabelFor(x => x.WriterTitle, "Ünvan", new { @class = "form-label fw-bold" })
+                            @Html.TextBoxFor(x => x.WriterTitle, new { @class = "form-control", placeholder = "Yazar Ünvanı" })
+                            @Html.ValidationMessageFor(x => x.WriterTitle, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="d-flex justify-content-between mt-4">
+                            <a href="/Writer/Index" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Vazgeç
+                            </a>
+
+                            <button type="submit" class="btn btn-warning">
+                                <i class="fas fa-save"></i> Güncelle
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+

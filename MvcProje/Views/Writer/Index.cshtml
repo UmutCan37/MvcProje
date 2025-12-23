@@ -1,0 +1,90 @@
+﻿﻿@using EntityLayer.Concrete
+@model List<Writer>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+}
+
+
+<section class="content-header">
+    <div class="container-fluid">
+        <div class="row mb-2">
+            <div class="col-sm-6">
+                <h1 class="fw-bold">✍️ Yazarlar</h1>
+                <small class="text-muted">Sistemde kayıtlı yazarlar listesi</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="content">
+    <div class="container-fluid">
+        <div class="row">
+
+            @foreach (var item in Model)
+            {
+                <div class="col-lg-4 col-md-6 col-sm-12 mb-4">
+                    <div class="card shadow-sm h-100">
+
+                        <!-- Header -->
+                        <div class="card-header bg-light border-bottom">
+                            <span class="badge bg-info">
+                                @item.WriterTitle
+                            </span>
+                        </div>
+
+                        <!-- Body -->
+                        <div class="card-body">
+                            <div class="row align-items-center">
+                                <div class="col-4 text-center">
+                                    <img src="@item.WriterImage"
+                                         class="img-fluid img-circle shadow-sm"
+                                         alt="Writer Image">
+                                </div>
+
+                                <div class="col-8">
+                                    <h5 class="fw-bold mb-1">
+                                        @item.WriterName @item.WriterSurName
+                                    </h5>
+
+                                    <p class="text-muted text-sm mb-2" style="min-height:45px">
+                                        @item.WriterAbout
+                                    </p>
+
+                                    <p class="text-sm mb-0">
+                                        <i class="fas fa-envelope text-secondary"></i>
+                                        @item.WriterMail
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Footer -->
+                        <div class="card-footer bg-white border-top">
+                            <div class="d-flex justify-content-between">
+                                <a href="#"
+                                   class="btn btn-sm btn-outline-info">
+                                    <i class="fas fa-list"></i> Başlıklar
+                                </a>
+
+                                <a href="/Writer/EditWriter/@item.WriterID"
+                                   class="btn btn-sm btn-primary">
+                                    <i class="fas fa-user-edit"></i> Düzenle
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+    <div class="col-sm-6 text-end">
+        <a href="/Writer/AddWriter" class="btn btn-success">
+            <i class="fas fa-user-plus"></i> Yeni Yazar Ekle
+        </a>
+    </div>
+    </div>
+</section>
+
